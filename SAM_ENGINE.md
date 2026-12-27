@@ -309,3 +309,12 @@ The data is kept outside the item, under an `appearance` number no other item ha
 `SAMTest::fast`, `film`, `filming`, `filmFrame`, `frameMs` and `fpsCap` (in `game.cpp`, `init.cpp`, `opengl.cpp`,
 `actmonster.cpp`, `engine/audio/init_audio.cpp` and `engine/audio/sound.cpp`) act only when the game is started with a
 `-samtest` option: a run without a window, faster than real time, or one that is written to a film.
+
+## Creatures that parry (unreleased, contributed by RumpleIVSkin)
+
+Only players could parry: `Entity::attack` took the pose for a creature, but nothing animated it or ended it.
+
+| file | call | what it is for |
+|---|---|---|
+| `entity.cpp` | `MONSTER_POSE_PARRY` in `Entity::handleWeaponArmAttack` | the arm of a parrying creature, as a player's, for 35 ticks; then the pose ends |
+| `entity.cpp` | `world.on_monster_attack_start` (in `Entity::attack`, where a creature's wind-up begins) | a melee swing begins; host only, nothing for a ranged weapon |
