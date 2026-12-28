@@ -318,3 +318,14 @@ Only players could parry: `Entity::attack` took the pose for a creature, but not
 |---|---|---|
 | `entity.cpp` | `MONSTER_POSE_PARRY` in `Entity::handleWeaponArmAttack` | the arm of a parrying creature, as a player's, for 35 ticks; then the pose ends |
 | `entity.cpp` | `world.on_monster_attack_start` (in `Entity::attack`, where a creature's wind-up begins) | a melee swing begins; host only, nothing for a ranged weapon |
+
+## Creatures that sneak and raise a shield (unreleased, contributed by RumpleIVSkin)
+
+`Stat::sneaking` is cleared for every creature each tick, and `monsterDefend` was only decided in the middle of an attack.
+Both do nothing for a creature no script asked about.
+
+| file | call | what it is for |
+|---|---|---|
+| `entity.cpp` | `SAMMonsters::sneaks` in `Entity::entityLightAfterReductions` | a creature told to sneak is seen like a sneaking player |
+| `actmonster.cpp` | `SAMMonsters::holdShield` in `actMonster` | raises and lowers the shield at the right tick, and tells the clients |
+| `actmonster.cpp` | `SAMMonsters::holdsShield` in `actMonster` and `Entity::shouldMonsterDefend` | a held shield stays up outside a fight, and through every decision inside one |

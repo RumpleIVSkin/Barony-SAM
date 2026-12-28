@@ -628,6 +628,12 @@ int Entity::entityLightAfterReductions(Stat& myStats, Entity* observer)
 				}
 			}
 		}
+#ifndef EDITOR
+		else if ( behavior == &actMonster && SAMMonsters::sneaks(getUID()) && !myStats.defending )
+		{
+			sneaking = true; // S.A.M: sam_set_monster_sneaking
+		}
+#endif
 
 		real_t sneakEffectiveness = 1.0;
 		if ( !strncmp(map.filename, "fortress", 8) )
