@@ -157,7 +157,8 @@ A mod can give one creature its own nametag (`sam_set_monster_nametag`). The tag
 | file | call | what it is for |
 |---|---|---|
 | `draw.cpp` | `samDrawStyledNametag` (in `drawEntities3D`) | draws a styled creature's one tag and its motes, by the style's range and Barony's own hide rules |
-| `opengl.cpp` | `SAMNametags::styleForTag` (in `glDrawSpriteFromImage`) | the tag's font, and a soft pulse when it glows |
+| `opengl.cpp` | `SAMNametags::styleForTag` (in `glDrawSpriteFromImage`) | the tag's font, a soft pulse when it glows, and the band of light of `glint` |
+| `draw.cpp` | `uSamGlint`, `uSamGlintColor` (in `sprite_bright_fragment_glsl`) | draws that band, on the letters only; without a width, which is what every other sprite has, it does nothing |
 | `actsprite.cpp` | `SAMNametags::styleForTag`, `tagRemoved` (in `actSpriteNametag`) | the tag's height; a style is dropped with its creature |
 | `game.cpp` | `SAMNametags::followerLeaving`, `followerArrived` (the floor change) | a follower keeps its style on the next floor |
 
